@@ -1,7 +1,6 @@
 import { Module } from '@nestjs/common';
 
-import { MessagingModule } from '@/infrastructure';
-import { UsersClientGrpc } from '@/infrastructure/grpc/clients';
+import { MessagingModule, UsersClientGrpc } from '@/infrastructure';
 import { UserRepository } from '@/shared/repositories';
 
 import { OtpModule } from '../otp';

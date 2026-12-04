@@ -1,14 +1,16 @@
+import { GrpcClientsModule } from '@cinema-microservices-nest/common';
 import { Module } from '@nestjs/common';
 
 import {
 	DatabaseModule,
 	JwtAuthModule,
 	LoggerModule,
+	MessagingModule,
 	RedisModule,
 } from '@/infrastructure';
 
 import { ConfigModule } from './config';
-import { AuthModule, OtpModule } from './modules';
+import { AccountModule, AuthModule, OtpModule, TokenModule } from './modules';
 
 @Module({
 	imports: [
@@ -16,9 +18,13 @@ import { AuthModule, OtpModule } from './modules';
 		JwtAuthModule,
 		LoggerModule,
 		DatabaseModule,
+		GrpcClientsModule.register('USERS'),
 		RedisModule,
 		AuthModule,
 		OtpModule,
+		TokenModule,
+		AccountModule,
+		MessagingModule,
 	],
 })
 export class AppModule {}
